@@ -1,0 +1,25 @@
+version: "3"
+
+services:
+  dissect:
+    image: dissect:stable
+    tty: true
+    stdin_open: true
+    volumes:
+      - /path/to/images:/mnt:ro
+      - $PWD:/workspace
+    # The configuration below allows you to run
+    # A container where you can use target-mount.
+    # dissect-mount:
+    #   image: dissect:stable
+    #   tty: true
+    #   stdin_open: true
+    #   devices:
+    #     - /dev/fuse
+    #   cap_add:
+    #     - SYS_ADMIN
+    #   volumes:
+    #     - /mnt/hgfs/VMs/:/mnt:ro
+    #     - $PWD:/workspace
+    #   security_opt:
+    #     - apparmor:unconfined
