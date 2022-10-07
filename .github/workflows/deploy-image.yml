@@ -16,7 +16,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: dissect
+  IMAGE_NAME: fox-it/dissect
 
 jobs:
   build-and-push-image:
@@ -38,12 +38,27 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v4
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          labels: |
+            maintainer=dissect-team
+            org.opencontainers.image.title=Dissect Container
+            org.opencontainers.image.description=Container using dissect
+            org.opencontainers.image.vendor=Fox-IT
+          tags: |
+            type=raw,value=${{ env.DISSECT_VERSION }}
+          flavour: |
+            latest=auto
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v3
         with:
           context: .
           push: true
-          tags: latest,${{ env.DISSECT_VERSION }}
+          tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             DISSECT_VERSION=${{ env.DISSECT_VERSION }}
