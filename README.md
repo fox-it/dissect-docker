@@ -8,7 +8,7 @@ To get a basic dissect container, you can use the command below, where it drops 
 $ docker run -it --rm\
     -v /mnt/to/images/:/mnt:ro\
     -v $PWD:/workspace\
-    dissect:3.0
+    ghcr.io/fox-it/dissect:3.2
 
 (3.0) user@<containerhash>:/workspace$ 
 ```
@@ -24,7 +24,7 @@ Additionally, there is a method to immediately use the `target-*` tooling with d
 docker run -it --rm\
     -v /mnt/to/images/:/mnt:ro\
     -v $PWD:/workspace\
-    dissect:3.0\
+    ghcr.io/fox-it/dissect:3.2\
     target-query -l
 ```
 
@@ -44,5 +44,5 @@ docker run -it --rm\
     --cap-add SYS_ADMIN\
     --device /dev/fuse\
     --security_opt apparmor:unconfined\
-    dissect:3.0
+    ghcr.io/fox-it/dissect:3.2
 ```
