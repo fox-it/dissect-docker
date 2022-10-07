@@ -45,3 +45,5 @@ jobs:
           push: true
           tags: latest,${{ env.DISSECT_VERSION }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            DISSECT_VERSION=${{ env.DISSECT_VERSION }}
