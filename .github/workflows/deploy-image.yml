@@ -10,9 +10,12 @@
 name: Create and publish a Docker image
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+    inputs:
+      dissectVersion:
+        description: "The dissect version to compile the docker for."
+        required: true
+        type: string
 
 env:
   REGISTRY: ghcr.io
@@ -22,7 +25,7 @@ jobs:
   build-and-push-image:
     runs-on: ubuntu-latest
     env:
-      DISSECT_VERSION: ${{ secrets.DISSECT_VERSION }}
+      DISSECT_VERSION: ${{ inputs.dissectVersion }}
     permissions:
       contents: read
       packages: write
