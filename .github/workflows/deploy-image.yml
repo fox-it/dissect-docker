@@ -12,7 +12,7 @@ name: Create and publish a Docker image
 on:
   workflow_dispatch:
     inputs:
-      dissectVersion:
+      dissect-version:
         description: "The dissect version to compile the docker for."
         required: true
         type: string
@@ -25,7 +25,7 @@ jobs:
   build-and-push-image:
     runs-on: ubuntu-latest
     env:
-      DISSECT_VERSION: ${{ inputs.dissectVersion }}
+      DISSECT_VERSION: ${{ inputs.dissect-version }}
     permissions:
       contents: read
       packages: write
