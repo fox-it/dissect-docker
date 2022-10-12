@@ -27,7 +27,7 @@ FROM python:3.9-slim as runner
 ARG DISSECT_VERSION
 
 RUN apt-get update \
-    && apt-get install -y libfuse2 fuse\
+    && apt-get install -y libfuse2 fuse file\
     && rm -rf /var/lib/apt/lists
 
 # Copy previously created venv

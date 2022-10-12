@@ -10,7 +10,7 @@ if [[ -z "${DISSECT_VERSION}" ]]; then
 fi
 
 if [[ "${DISSECT_VERSION}" == "devel" ]]; then
-    docker build --build-arg PIP_INDEX_URL=${PIP_INDEX_URL} --build-arg RELEASE=devel -f ./Dockerfile -t dissect:devel -t dissect:unstable .
+    docker build --build-arg PIP_INDEX_URL=${PIP_INDEX_URL:-} --build-arg RELEASE=devel -f ./Dockerfile -t dissect:devel .
 else
-    docker build --build-arg PIP_INDEX_URL=${PIP_INDEX_URL} --build-arg DISSECT_VERSION=${DISSECT_VERSION} -f ./Dockerfile -t dissect:${DISSECT_VERSION} .
+    docker build --build-arg PIP_INDEX_URL=${PIP_INDEX_URL:-} --build-arg DISSECT_VERSION=${DISSECT_VERSION} -f ./Dockerfile -t dissect:${DISSECT_VERSION} -t dissect:latest .
 fi
