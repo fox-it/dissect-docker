@@ -53,7 +53,7 @@ jobs:
             org.opencontainers.image.vendor=Fox-IT
           tags: |
             type=raw,value=${{ env.DISSECT_VERSION }}
-          flavour: |
+          flavor: |
             latest=auto
 
       - name: Build and push Docker image
