@@ -30,19 +30,12 @@ RUN apt-get update \
     && apt-get install -y libfuse2 fuse file\
     && rm -rf /var/lib/apt/lists
 
-# Copy previously created venv
+# Copy previously created venv and scripts
 COPY --from=builder /opt/${DISSECT_VERSION} /opt/${DISSECT_VERSION}
-COPY entrypoint.sh /entrypoint.sh
+COPY entrypoint.sh docker-image-conf.sh /
 
-# Set variables upon login
-RUN echo "source /opt/${DISSECT_VERSION}/bin/activate" >> /etc/profile\
-    && echo "source /opt/${DISSECT_VERSION}/autocompletion/target_bash_completion.sh" >> /etc/profile\
-    && echo "user_allow_other" >> /etc/fuse.conf
-
-# Create a user workspace for adding files and the like
-RUN mkdir /workspace\
-    && useradd user\
-    && chown user:user /workspace
+# Run script to configure the image
+RUN bash /docker-image-conf.sh ${DISSECT_VERSION}
 
 WORKDIR /workspace
 USER user
