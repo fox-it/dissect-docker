@@ -10,7 +10,7 @@ ARG PIP_INDEX_URL
 
 # Install requirements to install yara-python
 RUN apt-get update\
-    && apt-get install -y build-essential libssl-dev \
+    && apt-get install -qq build-essential libssl-dev liblzo2-dev\
     && rm -rf /var/lib/apt/lists
 
 # Create dissect virtual environment
@@ -27,7 +27,7 @@ FROM python:3.9-slim as runner
 ARG DISSECT_VERSION
 
 RUN apt-get update \
-    && apt-get install -y libfuse2 fuse file\
+    && apt-get install -qq libfuse2 fuse file liblzo2-2\
     && rm -rf /var/lib/apt/lists
 
 # Copy previously created venv and scripts
