@@ -1,7 +1,8 @@
 ARG RELEASE=release
 ARG DISSECT_VERSION=${RELEASE}
+ARG PYTHON_VERSION=${PYTHON_VERSION:-3.11}
 
-FROM python:3.10-slim as builder
+FROM python:${PYTHON_VERSION}-slim AS builder
 
 ARG RELEASE
 ARG DISSECT_VERSION
@@ -22,7 +23,7 @@ RUN sed -i 's|{{version}}|${DISSECT_VERSION}|g' requirements-${RELEASE}.txt \
     && /opt/${DISSECT_VERSION}/bin/pip install wheel\
     && /opt/${DISSECT_VERSION}/bin/pip install -r requirements-${RELEASE}.txt
 
-FROM python:3.10-slim as runner
+FROM python:${PYTHON_VERSION}-slim AS runner
 
 ARG DISSECT_VERSION
 
