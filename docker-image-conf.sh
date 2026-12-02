@@ -13,7 +13,7 @@ source ./opt/${DISSECT_VERSION}/bin/activate
 dissect_target_dir=$(dirname $(python3 -c "import dissect.target; print(dissect.target.__file__)")); 
 
 echo "source /opt/${DISSECT_VERSION}/bin/activate" >> /etc/profile
-echo "source ${dissect_target_dir}/data/autocompletion/target_bash_completion.sh" >> /etc/profile
+echo "source ${dissect_target_dir}/tools/autocompletion/target_bash_completion.sh" >> /etc/profile
 echo "user_allow_other" >> /etc/fuse.conf
 
 # Create a user workspace for adding files and the like
